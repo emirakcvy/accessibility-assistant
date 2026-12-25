@@ -1,0 +1,22 @@
+from room_check import check_room
+
+
+def test_matching_room():
+    result = check_room("B2.17", "Room B2.17 - Computer Lab")
+    assert result == "The code matches."
+def test_different_room():
+    result = check_room("B2.17", "Room B2.71")
+    assert result == "Different room code detected."
+def test_unreadable_code():
+    result = check_room("B2.17", "Room B2.?7")
+    assert result == "Unable to read reliably. Request another image."
+def test_several_codes():
+    result = check_room("B2.17", "B2.15 B2.16 B2.17")
+    assert result == "Unable to read reliably. Request another image."
+def test_codes_with_commas():
+    result = check_room("B2.17", "B2.15, B2.16, B2.17")
+    assert result == "Unable to read reliably. Request another image."
+def test_target_with_full_stop():
+    result = check_room(" b2.17. ", "Room B2.17")
+    assert result == "The code matches."
+    

@@ -14,12 +14,13 @@ def is_room_code(word):
 def find_room_codes(sign_text):
     codes = []
     for word in sign_text.upper().split():
+        word = word.strip(".,:;()")
         if is_room_code(word):
             codes.append(word)
     return codes
 
 def check_room(target, sign_text):
-    target = target.strip().upper()
+    target = target.strip(" .,:;()").upper()
     codes = find_room_codes(sign_text)
     if len(codes) != 1:
         return "Unable to read reliably. Request another image."
