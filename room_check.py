@@ -30,10 +30,6 @@ def check_room(target, sign_text):
         return "Different room code detected."
 
 
-print(check_room("B2.17", "Room B2.17 - Computer Lab"))
-print(check_room("B2.17", "Room B2.71"))
-print(check_room("B2.17", "Room B2.?7"))
-print(check_room("B2.17", "B2.15 B2.16 B2.17"))
     
 
 
