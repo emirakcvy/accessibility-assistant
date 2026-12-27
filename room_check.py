@@ -1,6 +1,7 @@
 from rooms import ROOMS
 
 BUILDINGS = ["A", "B", "RC"]
+UNSURE = "Unable to read reliably. Request another image."
 
 def simplify(text):
     simple = ""
@@ -38,12 +39,23 @@ def check_room(target, sign_text):
 
     found, unclear = find_rooms(sign_text)
     if len(found) != 1 or unclear:
-        return "Unable to read reliably. Request another image."
+        return UNSURE
     elif found[0] == wanted:
         return "The code matches."
     else:
         return "Different room code detected."
     
+def understand_room(speech):
+    speech = speech.replace("?", "")
+
+    code = simplify(speech)
+    if code in ROOM_NAMES:
+        return ROOM_NAMES[code]
+
+    found, unclear = find_rooms(speech)
+    if len(found) == 1 and not unclear:
+        return found[0]
+    return None
 
 
 
