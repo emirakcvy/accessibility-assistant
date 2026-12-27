@@ -35,5 +35,14 @@ def test_target_without_dot():
     result = check_room("B217", "Room B2.17")
     assert result == "The code matches."
 
+def test_sign_without_dot():
+    result = check_room("B2.17", "Room B217")
+    assert result == "The code matches."
+
+
+def test_several_codes_without_dots():
+    result = check_room("B2.17", "B215 B217")
+    assert result == "Unable to read reliably. Request another image."
+
     
 

@@ -11,10 +11,16 @@ def is_room_code(word):
         return False
     return True
 
+def add_missing_dot(word):
+    if len(word) == 4 and word[0].isalpha() and word[1:].isdigit():
+        return word[:2] + "." + word[2:]
+    return word
+
 def find_room_codes(sign_text):
     codes = []
     for word in sign_text.upper().split():
         word = word.strip(".,:;()")
+        word = add_missing_dot(word)
         if is_room_code(word):
             codes.append(word)
     return codes
@@ -28,9 +34,7 @@ def has_unclear_code(sign_text):
 
 def normalize_target(target):
     target = target.strip(" .,:;()").upper()
-    if len(target) == 4 and target[0].isalpha() and target[1:].isdigit():
-        target = target[:2] + "." + target[2:]
-    return target
+    return add_missing_dot(target)
 
 def check_room(target, sign_text):
     target = normalize_target(target)
