@@ -10,7 +10,16 @@ The long-term idea is a small camera that clips onto glasses or clothes. I am bu
 - Gives one of three answers: "Unable to read reliably. Request another image.", "Different room code detected." and "The code matches."
 - It asks for another image instead of guessing when it is unsure, because blind people's safety must be very first concern.
 
-It currently works with typed text only. Reading real images is the next step.
+It runs on a Mac: it takes a photo with the camera, reads the sign with Apple's built-in OCR, checks it against 46 real campus rooms and speaks the answer.
+
+## Results so far
+
+| Test | Correct | Asked for another image | Wrong |
+|---|---|---|---|
+| One sign at 10 blur levels | 6 | 4 | 0 |
+| First 6 live camera tests | 3 | 3 | 0 |
+
+These are small early tests with test signs, not real door signs.
 
 ## How to run the tests
 
@@ -19,14 +28,14 @@ git clone https://github.com/emirakcvy/accessibility-assistant.git
 cd accessibility-assistant
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install pytest
+python -m pip install -r requirements.txt
 python -m pytest
 ```
 
 ## Roadmap
 
-- [ ] Read signs from images
-- [ ] Speak the answer aloud
+- [X] Read signs from images
+- [X] Speak the answer aloud
 - [ ] Voice commands
 
 ## Safety

@@ -26,7 +26,7 @@ def find_rooms(sign_text):
             building = code
         elif code in ROOM_NAMES:                    # a real room
             found.append(ROOM_NAMES[code])
-        elif code != "" and not code.isalpha():     # has digits, but isn't a room
+        elif "." in word.strip(".,:;()") and not code.isalpha():
             unclear = True
 
     return found, unclear

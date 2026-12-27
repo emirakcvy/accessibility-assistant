@@ -1,0 +1,15 @@
+click==8.5.1
+iniconfig==2.3.1
+numpy==2.5.5
+ocrmac==1.0.1
+opencv-python==5.1.0.95
+packaging==26.4
+pillow==13.0.0
+pluggy==1.7.0
+Pygments==2.21.1
+pyobjc-core==13.1
+pyobjc-framework-Cocoa==13.1
+pyobjc-framework-CoreML==13.1
+pyobjc-framework-Quartz==13.1
+pyobjc-framework-Vision==13.1
+pytest==9.2.0

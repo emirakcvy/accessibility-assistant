@@ -34,3 +34,7 @@ def test_several_or_unclear_rooms():
 def test_unknown_target():
     assert check_room("B299", "B2.17") == UNKNOWN
 
+def test_other_text_is_ignored():
+    for sign in ["19:41 B2.17", "Lab 3 B2.17", "B F2.17 Table 12", "B2.17 08:00-16:00"]:
+        assert check_room("B2.17", sign) == MATCH
+        
