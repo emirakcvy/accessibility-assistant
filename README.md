@@ -12,6 +12,16 @@ The long-term idea is a small camera that clips onto glasses or clothes. I am bu
 
 It runs on a Mac: it takes a photo with the camera, reads the sign with Apple's built-in OCR, checks it against 46 real campus rooms and speaks the answer.
 
+## How it works
+
+1. **Listen:** the user says a room, and Whisper turns the speech into text
+2. **Confirm:** the assistant repeats the room and waits for a "yes"
+3. **See:** the camera takes a photo, and Apple's OCR reads the sign
+4. **Decide:** the text is checked against 46 real campus rooms
+5. **Speak:** it says yes, no, or asks for another photo when it isn't sure
+
+Speech, images and decisions are all processed on the Mac. The speech model is downloaded once, on first use.
+
 ## Results so far
 
 | Test | Correct | Asked for another image | Wrong |
@@ -36,7 +46,9 @@ python -m pytest
 
 - [X] Read signs from images
 - [X] Speak the answer aloud
-- [ ] Voice commands
+- [x] Voice commands
+- [ ] Tests with real door signs
+- [ ] Demo video
 
 ## Safety
 
