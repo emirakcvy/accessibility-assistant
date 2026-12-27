@@ -19,10 +19,17 @@ def find_room_codes(sign_text):
             codes.append(word)
     return codes
 
+def has_unclear_code(sign_text):
+    for word in sign_text.split():
+        word = word.strip(".,:;()")
+        if "." in word and not is_room_code(word):
+            return True
+        return False
+
 def check_room(target, sign_text):
     target = target.strip(" .,:;()").upper()
     codes = find_room_codes(sign_text)
-    if len(codes) != 1:
+    if len(codes) != 1 or has_unclear_code(sign_text):
         return "Unable to read reliably. Request another image."
     elif codes[0] == target:
         return "The code matches."

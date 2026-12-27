@@ -19,4 +19,8 @@ def test_codes_with_commas():
 def test_target_with_full_stop():
     result = check_room(" b2.17. ", "Room B2.17")
     assert result == "The code matches."
+def test_one_clear_one_unclear_code():
+    result = check_room("B2.17", "B2.1? B2.17")
+    assert result == "Unable to read reliably. Request another image."
+
     
