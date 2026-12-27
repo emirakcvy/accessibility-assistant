@@ -24,10 +24,18 @@ def has_unclear_code(sign_text):
         word = word.strip(".,:;()")
         if "." in word and not is_room_code(word):
             return True
-        return False
+    return False
+
+def normalize_target(target):
+    target = target.strip(" .,:;()").upper()
+    if len(target) == 4 and target[0].isalpha() and target[1:].isdigit():
+        target = target[:2] + "." + target[2:]
+    return target
 
 def check_room(target, sign_text):
-    target = target.strip(" .,:;()").upper()
+    target = normalize_target(target)
+    if not is_room_code(target):
+        return "Please give a room code like B2.17."
     codes = find_room_codes(sign_text)
     if len(codes) != 1 or has_unclear_code(sign_text):
         return "Unable to read reliably. Request another image."
@@ -35,6 +43,7 @@ def check_room(target, sign_text):
         return "The code matches."
     else:
         return "Different room code detected."
+    
 
 
     

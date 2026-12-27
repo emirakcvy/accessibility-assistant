@@ -23,4 +23,17 @@ def test_one_clear_one_unclear_code():
     result = check_room("B2.17", "B2.1? B2.17")
     assert result == "Unable to read reliably. Request another image."
 
+def test_unclear_code_comes_second():
+    result = check_room("B2.17", "Room B2.17 B2.1?")
+    assert result == "Unable to read reliably. Request another image." 
+
+def test_invalid_target():
+    result = check_room("B21", "Room B2.17")
+    assert result == "Please give a room code like B2.17."
+
+def test_target_without_dot():
+    result = check_room("B217", "Room B2.17")
+    assert result == "The code matches."
+
     
+
