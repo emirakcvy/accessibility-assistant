@@ -1,55 +1,48 @@
-def is_room_code(word):
-    if len(word) != 5:
-        return False
-    if not word[0].isalpha():
-        return False
-    if not word[1].isdigit():
-        return False
-    if word[2] != ".":
-        return False
-    if not word[3:].isdigit():
-        return False
-    return True
+from rooms import ROOMS
 
-def add_missing_dot(word):
-    if len(word) == 4 and word[0].isalpha() and word[1:].isdigit():
-        return word[:2] + "." + word[2:]
-    return word
+BUILDINGS = ["A", "B", "RC"]
 
-def find_room_codes(sign_text):
-    codes = []
-    for word in sign_text.upper().split():
-        word = word.strip(".,:;()")
-        word = add_missing_dot(word)
-        if is_room_code(word):
-            codes.append(word)
-    return codes
+def simplify(text):
+    simple = ""
+    for character in text.upper():
+        if character.isalnum() or character == "?":
+            simple += character
+    return simple.replace("F", "")
 
-def has_unclear_code(sign_text):
+ROOM_NAMES = {}
+for room in ROOMS:
+    ROOM_NAMES[simplify(room)] = room
+
+def find_rooms(sign_text):
+    found = []
+    unclear = False
+    building = ""
+
     for word in sign_text.split():
-        word = word.strip(".,:;()")
-        if "." in word and not is_room_code(word):
-            return True
-    return False
+        code = simplify(building + word)
+        building = ""
 
-def normalize_target(target):
-    target = target.strip(" .,:;()").upper()
-    return add_missing_dot(target)
+        if code in BUILDINGS:                       # just "B": keep it for the next word
+            building = code
+        elif code in ROOM_NAMES:                    # a real room
+            found.append(ROOM_NAMES[code])
+        elif code != "" and not code.isalpha():     # has digits, but isn't a room
+            unclear = True
+
+    return found, unclear
 
 def check_room(target, sign_text):
-    target = normalize_target(target)
-    if not is_room_code(target):
+    wanted = ROOM_NAMES.get(simplify(target))
+    if wanted is None:
         return "Please give a room code like B2.17."
-    codes = find_room_codes(sign_text)
-    if len(codes) != 1 or has_unclear_code(sign_text):
+
+    found, unclear = find_rooms(sign_text)
+    if len(found) != 1 or unclear:
         return "Unable to read reliably. Request another image."
-    elif codes[0] == target:
+    elif found[0] == wanted:
         return "The code matches."
     else:
         return "Different room code detected."
-    
-
-
     
 
 

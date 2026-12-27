@@ -12,7 +12,7 @@ print("Sign saved.")
 image2 = Image.new("RGB", (700,300), "white")
 draw2 = ImageDraw.Draw(image2)
 
-draw2.text((100,100), "Room B2.71", fill="black", font_size=90)
+draw2.text((100,100), "Room B2.16", fill="black", font_size=90)
 
 image2.save("images/sign_different.png")
 print("Sign saved.")
