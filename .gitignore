@@ -2,3 +2,4 @@
 __pycache__/
 .DS_Store
 practice.py
+images/blur_*.png
