@@ -30,6 +30,10 @@ What to keep in mind:
 - Most signs do not show the building. In 19 of the 24 classroom photos, only the room number could be checked, and the assistant says so
 - The live program uses the Mac's camera, which has only been tested informally
 
+## Voice test
+
+I asked for a room in 5 different ways, once with music playing. It understood 4 on the first try and 1 on the second, and never chose a wrong room. It also refused a room without a building, and asked again when I answered "no". This was tested with one speaker only.
+
 ## How to run it
 
 You need a Mac with Apple Silicon, a camera and a microphone. The first run downloads a 1.6 GB speech model.
