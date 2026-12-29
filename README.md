@@ -1,54 +1,57 @@
 # Accessibility Assistant
 
-An early software prototype of an assistant for blind and low-vision people. Its first goal is to check whether a classroom sign shows the room the user is looking for.
-
-The long-term idea is a small camera that clips onto glasses or clothes. I am building this as a Computer Engineering student at the International University of Sarajevo (IUS).
-
-## What works now
-
-- Finds room codes like `B2.17` in the text of a sign
-- Gives one of three answers: "Unable to read reliably. Request another image.", "Different room code detected." and "The code matches."
-- It asks for another image instead of guessing when it is unsure, because blind people's safety must be very first concern.
-
-It runs on a Mac: it takes a photo with the camera, reads the sign with Apple's built-in OCR, checks it against 46 real campus rooms and speaks the answer.
+An early software prototype that helps blind and low-vision people check whether a classroom sign shows the room they are looking for. I am building it as a Computer Engineering student at the International University of Sarajevo (IUS).
 
 ## How it works
 
 1. **Listen:** the user says a room, and Whisper turns the speech into text
 2. **Confirm:** the assistant repeats the room and waits for a "yes"
 3. **See:** the camera takes a photo, and Apple's OCR reads the sign
-4. **Decide:** the text is checked against 46 real campus rooms
-5. **Speak:** it says yes, no, or asks for another photo when it isn't sure
+4. **Decide:** hand-written rules compare the text with 46 real campus rooms
+5. **Speak:** it answers aloud, or asks for another photo when it is not sure
 
-Speech, images and decisions are all processed on the Mac. The speech model is downloaded once, on first use.
+It asks again instead of guessing, because a confident wrong answer could send a blind person to the wrong room.
 
-## Results so far
+## Results on real door signs
 
-| Test | Correct | Asked for another image | Wrong |
+| Photos | Correct | Asked again | Wrong |
 |---|---|---|---|
-| One sign at 10 blur levels | 6 | 4 | 0 |
-| First 6 live camera tests | 3 | 3 | 0 |
+| Straight | 8 | 0 | 0 |
+| From the side | 8 | 0 | 0 |
+| Far away | 8 | 0 | 0 |
+| No listed room | 6 | 0 | 0 |
 
-These are small early tests with test signs, not real door signs.
+These 30 photos were kept separate and tested once, after the code was finished.
 
-## How to run the tests
+What to keep in mind:
+
+- It is a small test: 8 classrooms, one campus, one day and one iPhone camera
+- The sign styles were known before the final rules were written
+- Most signs do not show the building. In 19 of the 24 classroom photos, only the room number could be checked, and the assistant says so
+- The live program uses the Mac's camera, which has only been tested informally
+
+## How to run it
+
+You need a Mac with Apple Silicon, a camera and a microphone. The first run downloads a 1.6 GB speech model.
 
 ```bash
 git clone https://github.com/emirakcvy/accessibility-assistant.git
 cd accessibility-assistant
-python3 -m venv .venv
+python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m pytest
+python main.py
 ```
 
-## Roadmap
+Run the tests with `python -m pytest`.
 
-- [X] Read signs from images
-- [X] Speak the answer aloud
-- [x] Voice commands
-- [ ] Tests with real door signs
-- [ ] Demo video
+## Known limitations
+
+- It checks what the sign says, not where the user is standing
+- The user must know which building they are in
+- If OCR misses a digit, the result can be another real room
+- It only knows 46 rooms and works in English only
+- It has not been tested by blind or low-vision users
 
 ## Safety
 
