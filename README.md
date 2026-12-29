@@ -21,7 +21,7 @@ It asks again instead of guessing, because a confident wrong answer could send a
 | Far away | 8 | 0 | 0 |
 | No listed room | 6 | 0 | 0 |
 
-These 30 photos were kept separate and tested once, after the code was finished.
+These 30 photos were kept separate and tested once, after the sign-reading rules were finished.
 
 What to keep in mind:
 
@@ -34,29 +34,8 @@ What to keep in mind:
 
 I asked for a room in 5 different ways, once with music playing. It understood 4 on the first try and 1 on the second, and never chose a wrong room. It also refused a room without a building, and asked again when I answered "no". This was tested with one speaker only.
 
-## How to run it
+## First user test
 
-You need a Mac with Apple Silicon, a camera and a microphone. The first run downloads a 1.6 GB speech model.
+Two sighted people used the prototype sitting down with their eyes closed. They found the voice easy to follow, and understood that they still had to check the building. They also found a problem: a quiet "yes" restarted the whole process. Now only the yes/no question is repeated, and the user can choose to keep trying after three unclear photos.
 
-```bash
-git clone https://github.com/emirakcvy/accessibility-assistant.git
-cd accessibility-assistant
-python3.13 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python main.py
-```
-
-Run the tests with `python -m pytest`.
-
-## Known limitations
-
-- It checks what the sign says, not where the user is standing
-- The user must know which building they are in
-- If OCR misses a digit, the result can be another real room
-- It only knows 46 rooms and works in English only
-- It has not been tested by blind or low-vision users
-
-## Safety
-
-This is a student prototype. It does not replace a white cane or guide dog, and it must not be used to decide whether a path or road is safe.
+This does not replace
