@@ -16,7 +16,7 @@ def ask_for_room():
         room = understand_room(speech)
 
         if room is None:
-            speak("Sorry, I did not understand the room.")
+            speak("Sorry, I did not understand. Please say the building and the room, like B two seventeen.")
             continue
 
         speak(f"Did you say {spoken_room(room)}? Say yes or no.", rate=140)
@@ -26,3 +26,4 @@ def ask_for_room():
             return room
 
     return None
+
